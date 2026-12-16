@@ -1,0 +1,148 @@
+{
+  "additionalProperties": false,
+  "description": "Structured output of the Qualify agent. Validated, repaired, then stored.",
+  "properties": {
+    "need": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Need"
+    },
+    "budget_amount": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Budget Amount"
+    },
+    "currency": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Currency"
+    },
+    "budget_band": {
+      "default": "unclear",
+      "enum": [
+        "low",
+        "mid",
+        "high",
+        "enterprise",
+        "unclear"
+      ],
+      "title": "Budget Band",
+      "type": "string"
+    },
+    "timeline": {
+      "default": "unknown",
+      "enum": [
+        "now",
+        "this_quarter",
+        "later",
+        "unknown"
+      ],
+      "title": "Timeline",
+      "type": "string"
+    },
+    "decision_maker": {
+      "anyOf": [
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Decision Maker"
+    },
+    "company": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Company"
+    },
+    "location": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Location"
+    },
+    "contact_email": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Contact Email"
+    },
+    "contact_phone": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Contact Phone"
+    },
+    "clarifying_questions": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Clarifying Questions",
+      "type": "array"
+    },
+    "missing_critical": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Missing Critical",
+      "type": "array"
+    },
+    "field_confidence": {
+      "additionalProperties": {
+        "type": "number"
+      },
+      "title": "Field Confidence",
+      "type": "object"
+    }
+  },
+  "title": "Qualification",
+  "type": "object"
+}
