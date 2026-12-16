@@ -1,0 +1,15 @@
+{
+  "form_id": "demo_request",
+  "event_id": "web_evt_warm_0001",
+  "submitted_at": "2026-12-16T15:40:00+05:30",
+  "fields": {
+    "name": "Rahul Menon",
+    "email": "rahul.menon@brightline.example",
+    "phone": "+91 98860 11223",
+    "company": "Brightline Logistics",
+    "message": "We are looking at a dashboard for our sales and dispatch data. Probably next quarter. Budget is not finalised yet.",
+    "budget": ""
+  },
+  "utm": { "source": "google", "campaign": "brand-search" },
+  "page": "/contact"
+}
