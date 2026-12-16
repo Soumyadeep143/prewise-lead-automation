@@ -7,5 +7,4 @@ venv/
 *.db-wal
 *.db-shm
 data/leadflow.db
-eval/results.json
 .pytest_cache/
