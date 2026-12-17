@@ -56,7 +56,8 @@ flowchart TD
 ```
 
 Failure paths are first class, not an afterthought: a model timeout falls back to a
-deterministic extractor and marks the lead degraded; malformed JSON is repaired up to three
+deterministic extractor, marks the lead degraded and hands it to a person rather than
+sending an automated message from a fallback read; malformed JSON is repaired up to three
 times; a CRM write failure or delivery failure lands in `error_queue` and the lead goes to a
 human; a repeated webhook replays instead of duplicating; a person who already received a
 message never gets the same one twice.

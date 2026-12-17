@@ -8,6 +8,7 @@ from ..store import Store
 SUGGESTED = {
     "hot_thin": "Call within the hour: strong signals, evidence thin enough that a person should confirm before a booking push.",
     "injection": "Read the message before replying: it tried to instruct the automation. The score was not changed; nothing has been sent.",
+    "degraded": "The model call failed and this lead was scored by the deterministic fallback. Nothing was sent. Confirm the read before replying.",
     "sensitive": "Read before replying. Do not send an automated follow-up.",
     "low_confidence": "Review the message and decide whether to qualify manually or ask one question.",
     "no_contact": "Find a contact route (Instagram handle, form reply) before replying.",

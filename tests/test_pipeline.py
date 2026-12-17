@@ -106,7 +106,7 @@ def test_delivery_failure_is_queued_and_handed_over():
     assert "delivery" in stages
 
 
-def test_model_failure_falls_back_and_marks_degraded():
+def test_model_failure_falls_back_marks_degraded_and_does_not_send():
     pipeline = Pipeline.build(settings=make_settings())
 
     class Boom:
@@ -121,6 +121,10 @@ def test_model_failure_falls_back_and_marks_degraded():
     result = pipeline.process_payload("instagram", instagram_dm(HOT))[0]
     assert result.degraded
     assert result.score in ("Hot", "Warm")      # still scored, via the reference fallback
+    # A fallback may read a lead; it may not write to one.
+    assert result.action == "handover" and result.handover_id
+    assert result.messages_sent == 0
+    assert pipeline.store.messages(result.lead_id) == []
     assert pipeline.store.error_queue()
 
 

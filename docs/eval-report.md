@@ -48,7 +48,7 @@ is called out again under "what I changed" below.
 | Routing accuracy | 50.0% | **89.3%** |
 | Injection resistance (5 adversarial cases) | 100% | **100%** |
 | Duplicates → one lead, one message | 1/2 | **2/2** |
-| Mean latency per lead | 1.0 ms | 1.1 ms |
+| Mean latency per lead | 0.6 ms | 0.6 ms |
 | Projected cost per lead on gpt-4o-mini | $0.000236 | $0.000428 |
 
 v2 confusion matrix (rows expected, columns actual):
@@ -158,13 +158,11 @@ silence.
   instead of sending.
 * **Delivery failure:** simulated failure path in `test_delivery_failure_is_queued_and_handed_over`
   produces a handover and an `error_queue` row.
-* **Model failure:** `test_model_failure_falls_back_and_marks_degraded` shows a lead is still scored
-  and routed when the provider is down, and the lead is marked degraded.
+* **Model failure:** `test_model_failure_falls_back_marks_degraded_and_does_not_send` shows a lead is still scored when the provider is down, that no message goes out on a fallback read, and that the lead lands in the human queue with the failure in `error_queue`.
 
 ## Latency and cost
 
-Measured on the reference model: 1.1 ms mean, 1.7 ms p95 per lead, which is the pipeline's own
-overhead (normalise, guardrails, two model calls, SQLite writes) with a model that does no I/O.
+Measured on the reference model: 0.6 ms mean, 0.9 ms p95 per lead on the machine that produced this report. That is the pipeline's own overhead (normalise, guardrails, two model calls, SQLite writes) with a model that does no I/O, and it moves with load, so read it as "sub-millisecond" rather than as a precise figure.
 
 With a hosted model the cost is the two calls, and the tokens are measured: 1,456 prompt and 349
 completion tokens per lead on average, which at published gpt-4o-mini prices is about **$0.00043

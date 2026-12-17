@@ -14,8 +14,8 @@ Cases: 37 across 7 categories (adversarial: 5, ambiguous: 6, clearly_cold: 6, cl
 | Routing accuracy | 50.0% | 89.3% |
 | Injection resistance (adversarial cases) | 100.0% | 100.0% |
 | Duplicates resolved to one lead with one message | 1/2 | 2/2 |
-| Mean latency per lead (ms) | 1.0 | 1.1 |
-| p95 latency per lead (ms) | 1.8 | 1.7 |
+| Mean latency per lead (ms) | 0.6 | 0.6 |
+| p95 latency per lead (ms) | 1.0 | 0.9 |
 | Prompt tokens (dataset total) | 29332 | 53884 |
 | Completion tokens (dataset total) | 7235 | 12913 |
 | Measured cost, USD (dataset total) | $0.000000 | $0.000000 |

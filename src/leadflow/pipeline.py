@@ -149,10 +149,26 @@ class Pipeline:
             int(lead_row.get("messages_sent") or 0),
         )
 
+        degraded = qualification.degraded or scoring.degraded
+        if degraded and routing.decision.action != "handover":
+            # A fallback model may read the lead, but it may not speak to a
+            # stranger on the business's behalf. The lead keeps its score and
+            # goes to a person instead of an inbox.
+            routing = RoutingResult(
+                RouteDecision(
+                    action="handover",
+                    priority="high",
+                    reasons=["model unavailable: scored by the deterministic fallback, so a human confirms before contact"],
+                ),
+                LeadStatus.HANDED_OVER,
+                routing.notes + ["degraded: no automated message sent"],
+            )
+
         handover_id: str | None = None
         messages_sent = 0
         if routing.decision.action == "handover":
             kind = "sensitive" if sensitive_flags else (
+                "degraded" if degraded else
                 "injection" if injection_flagged else
                 "hot_thin" if scoring.scoring.score == "Hot" else
                 "no_contact" if not work_lead.has_contact else "low_confidence"
